@@ -36,3 +36,17 @@ WHERE e.category = 'tech'
   AND e.available_seats >= 1
   AND e.date >= '2027-02-01 09:00:00+06'
 ORDER BY e.date ASC, e.id ASC;
+
+-- Query 4: Ticket sales and revenue
+SELECT
+    e.id AS event_id,
+    e.title,
+    COUNT(b.id) AS confirmed_bookings,
+    SUM(b.tickets_booked) AS tickets_sold,
+    SUM(b.total_price) AS revenue
+FROM events e
+INNER JOIN bookings b ON b.event_id = e.id
+WHERE b.status = 'confirmed'
+GROUP BY e.id, e.title
+HAVING COUNT(b.id) > 2
+ORDER BY revenue DESC, e.id ASC;
